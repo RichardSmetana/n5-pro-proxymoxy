@@ -8,6 +8,7 @@ Betriebsanleitung für einen N5 Pro mit Proxmox VE, ZFS und lokaler KI auf der R
 | Boot, ZFS, Netzwerk und Container konfigurieren, HDMI-Startfehler beheben | [2 · Proxmox VE](docs/02-proxmox.md) |
 | Ollama einstellen, ROCm nach Updates prüfen und Geschwindigkeit messen | [3 · Ollama und Radeon 890M](docs/03-ollama.md) |
 | Open WebUI anbinden, Websuche und Dokumentensuche getrennt testen | [4 · Open WebUI und SearXNG](docs/04-webui-suche.md) |
+| Nach dem VFIO-Test die Radeon an den Host zurückgeben und CT 604 prüfen | [5 · GPU-Rückbau](docs/05-gpu-rueckbau.md) |
 | Bootzustand ohne Konfigurationsänderung erfassen | [Diagnoseskript](scripts/n5-check.sh) |
 
 ## Aufbau

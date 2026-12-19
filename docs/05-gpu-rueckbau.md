@@ -1,6 +1,8 @@
 # 5 · Radeon 890M nach dem Passthrough-Test wieder für Ollama nutzen
 
-**19. Dezember 2026 · Rückbau vorbereitet.** Der erfolgreiche Neustart im Hostbetrieb und die erneute Inferenz sind noch offen. Das [Skript](../scripts/n5-restore-gpu.sh) wurde mit simulierter Hostumgebung getestet.
+**19. Dezember 2026 · Bootkonfiguration auf dem Host wiederhergestellt.** Eine Leerzeile am Dateiende löste beim ersten Versuch den Abbruch aus. Das [korrigierte Skript](../scripts/n5-restore-gpu.sh) (Stand `6fbefa4`) hat die bisherige Datei gesichert, die VFIO-Zuweisung und die Treibersperre aus der Bootzeile entfernt und `amd_iommu=pgtbl_v2` wiederhergestellt. Beide EFI-Partitionen wurden mit denselben drei Kerneln synchronisiert. VM 501, VM 518 und CT 604 waren gestoppt.
+
+**Offen** sind der Neustart, die Kontrolle der aktiven Treiber und der Inferenztest. Nach erfolgreichem `--apply` bei Schritt 3 fortsetzen.
 
 ## Vom Testbetrieb zurück zum Host
 

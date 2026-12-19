@@ -38,13 +38,13 @@ Im Browser `https://PVE_IP:8006/` aufrufen. SSH und Weboberfläche getrennt prü
 
 | Beobachtete Option | Bedeutung für den Betrieb |
 |---|---|
-| `mitigations=off` | **Priorität hoch.** Deaktiviert optionale CPU-Schutzmaßnahmen. Auch im späteren Boot vorhanden. Rückkehr zum Kernelstandard einplanen. |
+| `mitigations=off` | **Priorität hoch.** Deaktiviert optionale CPU-Schutzmaßnahmen. Historischer Stand. Nach dem BIOS-Update wurde `mitigations=auto` gemessen. Diesen Wert beibehalten. |
 | `amd_iommu=pgtbl_v2` | Im Log waren V2-Seitentabellen aktiv. Keine Voraussetzung für jede andere Maschine ableiten. |
 | `acpi_enforce_resources=lax` | Lockerere Prüfung von Ressourcenkonflikten. Abhängigkeit der Sensoren separat klären. |
 | `net.ifnames=0 biosdevname=0` | Geänderte Namensvergabe der Netzwerkschnittstellen. Änderung kann die Bridge unbrauchbar machen. |
 | `ipv6.disable=1` und `consoleblank=300` | IPv6 am Host deaktiviert, Konsolenabschaltung nach 300 Sekunden. |
 
-**Vorschlag für ein eigenes Wartungsfenster.** Bei bestätigtem systemd-boot zuerst `/etc/kernel/cmdline` sichern. Nur `mitigations=off` aus der einzelnen Zeile entfernen. Root- und Boot-Angaben beibehalten. Vor dem Neustart beide EFI-Partitionen kontrollieren.
+**Nur für ältere Installationen mit `mitigations=off`.** Bei bestätigtem systemd-boot zuerst `/etc/kernel/cmdline` sichern. Nur `mitigations=off` aus der einzelnen Zeile entfernen. Root- und Boot-Angaben beibehalten. Vor dem Neustart beide EFI-Partitionen kontrollieren.
 
 ```bash
 cp -a /etc/kernel/cmdline "/root/cmdline.vor-schutz-$(date +%Y%m%d-%H%M%S)"
@@ -132,7 +132,7 @@ pct config 604 | grep '^dev'
 2. [Modell anfragen und GPU prüfen](03-ollama.md#test). Nur ein erfolgreicher Containerstart genügt nicht. Bei Gelegenheit mit und ohne angeschlossenen Adapter erneut booten und die Prüfung wiederholen.
 3. **Rückweg** bei Problemen im gestoppten Zustand mit `pct set 604 -dev1 /dev/dri/card0,gid=44` den Originaleintrag zurücksetzen. Dieser startet nur, wenn der Pfad zur Radeon passt. Beim dokumentierten Boot ohne Monitor war das der Fall. Falls die Radeon gerade `card1` ist, erst den zutreffenden Pfad prüfen.
 
-Als Alternative wurde `initcall_blacklist=sysfb_init` diskutiert. Der Parameter überspringt eine Kernel-Initialisierung und kann die frühe Bildausgabe beeinträchtigen. Eine feste DRM-Nummer ist dadurch nicht garantiert. Für diesen Host fehlt ein erfolgreicher Test. Den Parameter bei der ersten Fehlersuche weglassen.
+Mit `initcall_blacklist=sysfb_init` und aktivem amdgpu wurde nach dem BIOS-Update `card0` beobachtet. Das kann die frühe Bildausgabe beeinträchtigen und garantiert keine feste DRM-Nummer. Beim [Rückbau des VFIO-Tests](05-gpu-rueckbau.md) den vorhandenen Wert beibehalten.
 
 ## 2.5 ZFS, VM-Speicher und Wartung
 

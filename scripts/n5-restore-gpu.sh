@@ -39,8 +39,17 @@ if grep -rEn '^[[:space:]]*(blacklist|install)[[:space:]]+(amdgpu|snd_hda_intel)
     die "Weitere Treiberregeln prüfen"
 fi
 mapfile -t lines < cmdline
-[[ ${#lines[@]} == 1 ]] || die "Genau eine Bootzeile erwartet"
-old=${lines[0]}
+idx=-1
+for i in "${!lines[@]}"; do
+    [[ ${lines[i]} =~ ^[[:space:]]*$ ]] && continue
+    if (( idx >= 0 )); then
+        sed -n 'l' cmdline >&2
+        die "Mehrere belegte Zeilen in /etc/kernel/cmdline. Keine Änderung."
+    fi
+    idx=$i
+done
+(( idx >= 0 )) || die "Leere Bootdatei"
+old=${lines[idx]%$'\r'}
 read -ra args <<<"$old"
 new=()
 for a in "${args[@]}"; do
@@ -61,11 +70,14 @@ printf 'Aktiver Kernel: %s\nDatei: %s\nZiel: %s\n' "$(cat /proc/cmdline)" "$old"
 backup=$(mktemp -d /root/n5-gpu.XXXXXXXX)
 cp -a cmdline "$backup/cmdline"
 echo "Sicherung: $backup/cmdline"
-if [[ $target != "$old" ]]; then
+if [[ $target != "${lines[0]}" ]]; then
     tmp=$(mktemp /etc/kernel/.n5-XXXXXXXX)
     trap 'rm -f "$tmp"' EXIT
     cp -a cmdline "$tmp"
-    printf '%s\n' "$target" > "$tmp"
+    # Bootparameter immer in Zeile 1, übrige Leerzeilen beibehalten.
+    lines[idx]=${lines[0]}
+    lines[0]=$target
+    printf '%s\n' "${lines[@]}" > "$tmp"
     cmp -s cmdline "$backup/cmdline" || die "Datei zwischenzeitlich geändert"
     mv -T "$tmp" cmdline
 fi

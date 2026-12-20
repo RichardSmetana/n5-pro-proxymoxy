@@ -62,11 +62,12 @@ Nur nach erfolgreicher Synchronisierung und geordnetem Herunterfahren der Gäste
 | 604 | Ubuntu 24.04.5 LTS, Ollama | 4 | 16384 / 2048 | 64G auf local-zfs |
 | 605 | Debian 13, Open WebUI | 4 | 8192 / 512 | 54G auf local-zfs |
 | 606 | SearXNG, Port 8888 | 2 | 2048 / 512 | nicht belegt |
+| 613 | Debian 13, [LiteLLM und PostgreSQL](07-litellm.md) | nicht gemessen | nicht gemessen | 16 GiB laut `df -h` (20.12.2026) |
 
 604 begann mit 4096/512 MiB. Die Tabelle verwendet die spätere Messung. CT 602 war der alte Testcontainer. Für 604 und 605 war ursprünglich `onboot: 1` gesetzt. 605 und 606 waren unprivilegiert. Bei 604 vor Änderungen den Privilegierungsmodus lokal prüfen. Auf dem Host war zum Messzeitpunkt kein Swap aktiv. Ein Swap-Limit im Gast schafft keinen zusätzlichen Speicher auf dem Host.
 
 ```bash
-for id in 604 605 606; do
+for id in 604 605 606 613; do
   pct status "$id"
   pct config "$id" | grep -E '^(cores|memory|swap|rootfs|onboot|unprivileged|features|dev[0-9]+):'
 done

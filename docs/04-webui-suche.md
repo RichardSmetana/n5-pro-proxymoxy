@@ -1,4 +1,4 @@
-[Übersicht](../README.md) · [Ollama](03-ollama.md)
+[Übersicht](../README.md) · [Ollama](03-ollama.md) · [LiteLLM](07-litellm.md)
 
 # 4 · Open WebUI, Websuche und Dokumente
 
@@ -74,3 +74,9 @@ Die Modellliste und der direkte Aufruf über den Proxy antworteten im Test. Die 
 4. Einen neuen Chat ohne Sammlung und ohne Websuche als Gegenprobe verwenden. Ein korrekter Fund mit passender Quelle belegt die Abfrage der Dokumente. Die Modellgewichte bleiben dabei unverändert.
 
 Für Zugriff von Telefon oder weiteren Clients bevorzugt den geschützten WebUI-Zugang im eigenen Netz oder über VPN verwenden. Ollama, Proxy und SearXNG als interne Dienste betreiben.
+
+## 4.5 Open WebUI über LiteLLM
+
+Seit dem 20.12.2026 ist zusätzlich CT 613 als lokaler OpenAI-kompatibler Gateway eingerichtet. Die Verbindung von Open WebUI über LiteLLM zu Ollama wurde erfolgreich bestätigt. Der direkte Ollama-Zugang aus Abschnitt 4.1 bleibt für Vergleichstests möglich.
+
+Die vollständige Anleitung enthält die [Installation von LiteLLM](07-litellm.md), die automatische Registrierung neuer Ollama-Modelle sowie den [Anschluss von Open WebUI](07-litellm.md#79-open-webui-anbinden) über `http://LITELLM_IP:4000/v1` mit einem virtuellen API-Key. Neue lokale Modelle werden vom Timer in CT 613 erfasst; welche davon in Open WebUI verfügbar sind, hängt von den Modellberechtigungen des Schlüssels ab.

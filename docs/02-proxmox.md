@@ -140,3 +140,7 @@ Mit `initcall_blacklist=sysfb_init` und aktivem amdgpu wurde nach dem BIOS-Updat
 - **Alte Kernel** zuerst mit `uname -r`, `proxmox-boot-tool kernel list` und `apt -s autoremove --purge` prüfen. Laufenden Kernel, einen geprüften Rückfallkernel und die Proxmox-Metapakete erhalten. Nach Änderungen beide EFI-Partitionen abgleichen.
 - **VM-Platz** mit `zfs list -t volume -o name,volsize,used,refer,refreservation` und `zfs list -t snapshot -o name,used,refer` vergleichen. 113G in einer USED-Spalte sind keine sichere neue Plattengröße. Bei passender VM-Konfiguration Discard aktivieren und im Gast TRIM bzw. Windows ReTrim ausführen. Snapshots und Reservierungen können weiter Platz belegen. Ein ZVOL mit bestehendem Dateisystem niemals blind kürzen.
 - **Virtuelle Maschinen** nutzten in einem Beispiel OVMF, q35, VirtIO SCSI single, IO-Thread, Discard und QEMU Guest Agent. SSD-Emulation pro virtueller Festplatte prüfen. Vor einem Controllerwechsel die VirtIO-Treiber im Gast sicherstellen. Änderungen an VM-Hardware sind für CT 604 nicht erforderlich.
+
+## 2.6 Erweiterungen der Weboberfläche
+
+Für zusätzliche Hardware- und GPU-Messwerte, Sensoren, ZFS-/SMART-Zustand, Gastinformationen und Netzwerktopologie siehe [6 · PVE-mods](06-pve-mods.md). Das Kapitel beschreibt die Installation unter Proxmox VE 9, die Migration der bisherigen Sensor- und Nag-Screen-Skripte, Konfiguration, Funktionsprüfung und Rückbau.
